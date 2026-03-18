@@ -10,6 +10,7 @@ export default function LoginPage() {
   });
 
   const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false); // 👁 NUEVO
 
   const handleChange = (e) => {
     setForm((prev) => ({
@@ -21,6 +22,16 @@ export default function LoginPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
     setError("");
+
+    if (!form.username) {
+      setError("El usuario es obligatorio");
+      return;
+    }
+
+    if (!form.password) {
+      setError("La contraseña es obligatoria");
+      return;
+    }
 
     if (form.username === "junior" && form.password === "020820") {
       localStorage.setItem("token", "junior-token");
@@ -56,25 +67,30 @@ export default function LoginPage() {
           onChange={handleChange}
         />
 
-        <input
-          style={styles.input}
-          type="password"
-          name="password"
-          placeholder="Contraseña"
-          value={form.password}
-          onChange={handleChange}
-        />
+        {/* 🔐 PASSWORD CON OJITO */}
+        <div style={styles.passwordContainer}>
+          <input
+            style={styles.passwordInput}
+            type={showPassword ? "text" : "password"}
+            name="password"
+            placeholder="Contraseña"
+            value={form.password}
+            onChange={handleChange}
+          />
+
+          <span
+            style={styles.eye}
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? "🙈" : "👁"}
+          </span>
+        </div>
 
         {error && <p style={styles.error}>{error}</p>}
 
         <button style={styles.button} type="submit">
           Ingresar
         </button>
-
-        <div style={styles.helpBox}>
-          <p style={{ margin: 0 }}><strong>Usuario:</strong> junior</p>
-          <p style={{ margin: "6px 0 0 0" }}><strong>Contraseña:</strong> 020820</p>
-        </div>
       </form>
     </div>
   );
@@ -122,6 +138,32 @@ const styles = {
     outline: "none",
     fontSize: "15px",
   },
+
+  // 👇 NUEVO CONTENEDOR PASSWORD
+  passwordContainer: {
+    position: "relative",
+  },
+
+  passwordInput: {
+    width: "100%",
+    padding: "14px 16px",
+    paddingRight: "45px",
+    borderRadius: "12px",
+    border: "1px solid #cbd5e1",
+    outline: "none",
+    fontSize: "15px",
+  },
+
+  // 👁 BOTÓN OJITO
+  eye: {
+    position: "absolute",
+    right: "14px",
+    top: "50%",
+    transform: "translateY(-50%)",
+    cursor: "pointer",
+    fontSize: "18px",
+  },
+
   button: {
     border: "none",
     background: "#0f172a",
@@ -132,12 +174,7 @@ const styles = {
     fontWeight: "600",
     fontSize: "15px",
   },
-  helpBox: {
-    background: "#f8fafc",
-    borderRadius: "14px",
-    padding: "14px",
-    color: "#334155",
-  },
+
   error: {
     margin: 0,
     color: "#b91c1c",
