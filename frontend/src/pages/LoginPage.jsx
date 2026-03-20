@@ -23,6 +23,7 @@ export default function LoginPage() {
     e.preventDefault();
     setError("");
 
+    // VALIDACIÓN DE CAMPOS VACÍOS
     if (!form.username) {
       setError("El usuario es obligatorio");
       return;
@@ -33,6 +34,7 @@ export default function LoginPage() {
       return;
     }
 
+    // VALIDACIÓN DE CREDENCIALES
     if (form.username === "junior" && form.password === "020820") {
       localStorage.setItem("token", "junior-token");
       localStorage.setItem(
@@ -138,12 +140,9 @@ const styles = {
     outline: "none",
     fontSize: "15px",
   },
-
-  // 👇 NUEVO CONTENEDOR PASSWORD
   passwordContainer: {
     position: "relative",
   },
-
   passwordInput: {
     width: "100%",
     padding: "14px 16px",
@@ -153,8 +152,6 @@ const styles = {
     outline: "none",
     fontSize: "15px",
   },
-
-  // 👁 BOTÓN OJITO
   eye: {
     position: "absolute",
     right: "14px",
@@ -163,7 +160,6 @@ const styles = {
     cursor: "pointer",
     fontSize: "18px",
   },
-
   button: {
     border: "none",
     background: "#0f172a",
@@ -174,7 +170,6 @@ const styles = {
     fontWeight: "600",
     fontSize: "15px",
   },
-
   error: {
     margin: 0,
     color: "#b91c1c",
