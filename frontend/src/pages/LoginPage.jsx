@@ -10,6 +10,7 @@ export default function LoginPage() {
   });
 
   const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false); // 👁 NUEVO
 
   const handleChange = (e) => {
     setForm((prev) => ({
@@ -68,14 +69,24 @@ export default function LoginPage() {
           onChange={handleChange}
         />
 
-        <input
-          style={styles.input}
-          type="password"
-          name="password"
-          placeholder="Contraseña"
-          value={form.password}
-          onChange={handleChange}
-        />
+        {/* 🔐 PASSWORD CON OJITO */}
+        <div style={styles.passwordContainer}>
+          <input
+            style={styles.passwordInput}
+            type={showPassword ? "text" : "password"}
+            name="password"
+            placeholder="Contraseña"
+            value={form.password}
+            onChange={handleChange}
+          />
+
+          <span
+            style={styles.eye}
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? "🙈" : "👁"}
+          </span>
+        </div>
 
         {error && <p style={styles.error}>{error}</p>}
 
@@ -129,6 +140,26 @@ const styles = {
     outline: "none",
     fontSize: "15px",
   },
+  passwordContainer: {
+    position: "relative",
+  },
+  passwordInput: {
+    width: "100%",
+    padding: "14px 16px",
+    paddingRight: "45px",
+    borderRadius: "12px",
+    border: "1px solid #cbd5e1",
+    outline: "none",
+    fontSize: "15px",
+  },
+  eye: {
+    position: "absolute",
+    right: "14px",
+    top: "50%",
+    transform: "translateY(-50%)",
+    cursor: "pointer",
+    fontSize: "18px",
+  },
   button: {
     border: "none",
     background: "#0f172a",
@@ -138,12 +169,6 @@ const styles = {
     cursor: "pointer",
     fontWeight: "600",
     fontSize: "15px",
-  },
-  helpBox: {
-    background: "#f8fafc",
-    borderRadius: "14px",
-    padding: "14px",
-    color: "#334155",
   },
   error: {
     margin: 0,
