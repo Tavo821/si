@@ -227,9 +227,33 @@ export default function ActivityScoresPage() {
                         max={activity?.total_points || 100}
                         step="0.01"
                         value={rows[student.id]?.score ?? ""}
-                        onChange={(e) =>
-                          handleScoreChange(student.id, e.target.value)
+                        onChange={(e) => {
+                        let value = e.target.value;
+
+                        if (value === "") {
+                          handleScoreChange(student.id, "");
+                          return;
                         }
+
+                        value = parseFloat(value);
+
+                        const max = activity?.total_points;
+
+                        // 🚫 Bloquear negativos
+                        if (value < 0) {
+                          value = 0;
+                        }
+
+                        // 🚫 Bloquear mayores al máximo
+                        if (max !== undefined && value > max) {
+                          value = max;
+                        }
+
+                        handleScoreChange(student.id, value);
+                      }}
+                        /*onChange={(e) =>
+                          handleScoreChange(student.id, e.target.value)
+                        }*/
                         style={styles.input}
                       />
                     </td>
