@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { supabase } from "../services/supabaseClient";
+import styles from './ActivitiesPage.module.css';
+
 
 function getTodayLocalDate() {
   const today = new Date();
@@ -126,30 +128,30 @@ export default function ActivitiesPage() {
   };
 
   return (
-    <div style={styles.page}>
-      <header style={styles.header}>
+    <div className={styles.page}>
+      <header className={styles.header}>
         <div>
-          <p style={styles.badge}>Actividades / Notas</p>
-          <h1 style={styles.title}>{gradeName}</h1>
-          <p style={styles.subtitle}>
+          <p className={styles.badge}>Actividades / Notas</p>
+          <h1 className={styles.title}>{gradeName}</h1>
+          <p className={styles.subtitle}>
             Crea actividades y luego registra la nota de cada estudiante.
           </p>
         </div>
 
-        <button style={styles.secondaryButton} onClick={() => navigate("/grados")}>
+        <button className={styles.secondaryButton} onClick={() => navigate("/grados")}>
           Volver
         </button>
       </header>
 
-      {message && <div style={styles.successBox}>{message}</div>}
-      {error && <div style={styles.errorBox}>{error}</div>}
+      {message && <div className={styles.successBox}>{message}</div>}
+      {error && <div className={styles.errorBox}>{error}</div>}
 
-      <form style={styles.formCard} onSubmit={handleCreate}>
-        <h2 style={styles.sectionTitle}>Nueva actividad</h2>
+      <form className={styles.formCard} onSubmit={handleCreate}>
+        <h2 className={styles.sectionTitle}>Nueva actividad</h2>
 
-        <div style={styles.formGrid}>
+        <div className={styles.formGrid}>
           <input
-            style={styles.input}
+            className={styles.input}
             type="text"
             name="title"
             placeholder="Nombre de la actividad"
@@ -158,7 +160,7 @@ export default function ActivitiesPage() {
           />
 
           <select
-            style={styles.input}
+            className={styles.input}
             name="type"
             value={form.type}
             onChange={handleChange}
@@ -171,7 +173,7 @@ export default function ActivitiesPage() {
           </select>
 
           <input
-            style={styles.input}
+            className={styles.input}
             type="number"
             min="1"
             step="0.01"
@@ -181,7 +183,7 @@ export default function ActivitiesPage() {
           />
 
           <select
-            style={styles.input}
+            className={styles.input}
             name="bimester"
             value={form.bimester}
             onChange={handleChange}
@@ -193,7 +195,7 @@ export default function ActivitiesPage() {
           </select>
 
           <input
-            style={styles.input}
+            className={styles.input}
             type="date"
             name="activity_date"
             value={form.activity_date}
@@ -201,13 +203,13 @@ export default function ActivitiesPage() {
           />
         </div>
 
-        <button style={styles.primaryButton} type="submit" disabled={saving}>
+        <button className={styles.primaryButton} type="submit" disabled={saving}>
           {saving ? "Guardando..." : "Crear actividad"}
         </button>
       </form>
 
-      <div style={styles.listCard}>
-        <h2 style={styles.sectionTitle}>Actividades creadas</h2>
+      <div className={styles.listCard}>
+        <h2 className={styles.sectionTitle}>Actividades creadas</h2>
 
         {loading && <p>Cargando actividades...</p>}
 
@@ -216,7 +218,7 @@ export default function ActivitiesPage() {
         )}
 
         {!loading && activities.length > 0 && (
-          <table style={styles.table}>
+          <table className={styles.table}>
             <thead>
               <tr>
                 <th>Actividad</th>
@@ -236,9 +238,9 @@ export default function ActivitiesPage() {
                   <td>{activity.bimester}</td>
                   <td>{activity.activity_date}</td>
                   <td>
-                    <div style={styles.actionsInline}>
+                    <div className={styles.actionsInline}>
                       <button
-                        style={styles.primaryMini}
+                        className={styles.primaryMini}
                         onClick={() =>
                           navigate(`/grados/${gradeId}/actividades/${activity.id}`, {
                             state: {
@@ -252,7 +254,7 @@ export default function ActivitiesPage() {
                       </button>
 
                       <button
-                        style={styles.dangerMini}
+                        className={styles.dangerMini}
                         onClick={() => handleDelete(activity.id)}
                       >
                         Eliminar
@@ -268,128 +270,3 @@ export default function ActivitiesPage() {
     </div>
   );
 }
-
-const styles = {
-  page: {
-    minHeight: "100vh",
-    background: "#f1f5f9",
-    padding: 32,
-  },
-  header: {
-    background: "#fff",
-    borderRadius: 24,
-    padding: 24,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-    marginBottom: 24,
-    display: "flex",
-    justifyContent: "space-between",
-    gap: 16,
-    alignItems: "center",
-    flexWrap: "wrap",
-  },
-  badge: {
-    margin: 0,
-    fontSize: 13,
-    color: "#64748b",
-    fontWeight: 600,
-  },
-  title: {
-    margin: "6px 0",
-    fontSize: 32,
-    color: "#0f172a",
-  },
-  subtitle: {
-    margin: 0,
-    color: "#475569",
-  },
-  sectionTitle: {
-    marginTop: 0,
-    color: "#0f172a",
-  },
-  formCard: {
-    background: "#fff",
-    borderRadius: 24,
-    padding: 24,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-    marginBottom: 24,
-  },
-  listCard: {
-    background: "#fff",
-    borderRadius: 24,
-    padding: 24,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-    overflowX: "auto",
-  },
-  formGrid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-    gap: 14,
-    marginBottom: 16,
-  },
-  input: {
-    width: "100%",
-    padding: "12px 14px",
-    borderRadius: 12,
-    border: "1px solid #cbd5e1",
-    fontSize: 14,
-  },
-  primaryButton: {
-    border: "none",
-    background: "#0f172a",
-    color: "#fff",
-    padding: "12px 16px",
-    borderRadius: 12,
-    cursor: "pointer",
-    fontWeight: 600,
-  },
-  secondaryButton: {
-    border: "1px solid #cbd5e1",
-    background: "#fff",
-    color: "#0f172a",
-    padding: "12px 16px",
-    borderRadius: 12,
-    cursor: "pointer",
-    fontWeight: 600,
-  },
-  primaryMini: {
-    border: "none",
-    background: "#0f172a",
-    color: "#fff",
-    padding: "8px 12px",
-    borderRadius: 10,
-    cursor: "pointer",
-  },
-  dangerMini: {
-    border: "none",
-    background: "#dc2626",
-    color: "#fff",
-    padding: "8px 12px",
-    borderRadius: 10,
-    cursor: "pointer",
-  },
-  actionsInline: {
-    display: "flex",
-    gap: 8,
-    flexWrap: "wrap",
-  },
-  successBox: {
-    background: "#dcfce7",
-    color: "#166534",
-    borderRadius: 16,
-    padding: 14,
-    marginBottom: 16,
-    fontWeight: 600,
-  },
-  errorBox: {
-    background: "#fee2e2",
-    color: "#991b1b",
-    borderRadius: 16,
-    padding: 14,
-    marginBottom: 16,
-    fontWeight: 600,
-  },
-  table: {
-    width: "100%",
-    borderCollapse: "collapse",
-  },
-};

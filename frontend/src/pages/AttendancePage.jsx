@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { supabase } from "../services/supabaseClient";
-
+import styles from './AttendancePage.module.css'
 function getTodayLocalDate() {
   const today = new Date();
   const year = today.getFullYear();
@@ -198,38 +198,38 @@ export default function AttendancePage() {
   };
 
   return (
-    <div style={styles.page}>
-      <header style={styles.header}>
+    <div className={styles.page}>
+      <header className={styles.header}>
         <div>
-          <p style={styles.badge}>Asistencia</p>
-          <h1 style={styles.title}>{gradeName}</h1>
-          <p style={styles.subtitle}>
+          <p className={styles.badge}>Asistencia</p>
+          <h1 className={styles.title}>{gradeName}</h1>
+          <p className={styles.subtitle}>
             Marca presente, ausente o permiso para cada estudiante.
           </p>
         </div>
 
-        <button style={styles.secondaryButton} onClick={() => navigate("/grados")}>
+        <button className={styles.secondaryButton} onClick={() => navigate("/grados")}>
           Volver
         </button>
       </header>
 
-      <div style={styles.filters}>
-        <div style={styles.filterBox}>
+      <div className={styles.filters}>
+        <div className={styles.filterBox}>
           <label>Fecha</label>
           <input
             type="date"
             value={attendanceDate}
             onChange={(e) => setAttendanceDate(e.target.value)}
-            style={styles.input}
+            className={styles.input}
           />
         </div>
 
-        <div style={styles.filterBox}>
+        <div className={styles.filterBox}>
           <label>Bimestre</label>
           <select
             value={bimester}
             onChange={(e) => setBimester(e.target.value)}
-            style={styles.input}
+            className={styles.input}
           >
             <option value={1}>Bimestre 1</option>
             <option value={2}>Bimestre 2</option>
@@ -238,19 +238,19 @@ export default function AttendancePage() {
           </select>
         </div>
 
-        <div style={styles.summaryCard}><strong>Presentes:</strong> {summary.present}</div>
-        <div style={styles.summaryCard}><strong>Ausentes:</strong> {summary.absent}</div>
-        <div style={styles.summaryCard}><strong>Permisos:</strong> {summary.permission}</div>
+        <div className={styles.summaryCard}><strong>Presentes:</strong> {summary.present}</div>
+        <div className={styles.summaryCard}><strong>Ausentes:</strong> {summary.absent}</div>
+        <div className={styles.summaryCard}><strong>Permisos:</strong> {summary.permission}</div>
       </div>
 
-      {message && <div style={styles.successBox}>{message}</div>}
-      {error && <div style={styles.errorBox}>{error}</div>}
-      {loading && <div style={styles.box}>Cargando estudiantes...</div>}
+      {message && <div className={styles.successBox}>{message}</div>}
+      {error && <div className={styles.errorBox}>{error}</div>}
+      {loading && <div className={styles.box}>Cargando estudiantes...</div>}
 
       {!loading && (
         <>
-          <div style={styles.tableWrapper}>
-            <table style={styles.table}>
+          <div className={styles.tableWrapper}>
+            <table className={styles.table}>
               <thead>
                 <tr>
                   <th>No.</th>
@@ -268,7 +268,7 @@ export default function AttendancePage() {
                       <select
                         value={rows[student.id]?.status || "present"}
                         onChange={(e) => handleStatusChange(student.id, e.target.value)}
-                        style={styles.input}
+                        className={styles.input}
                       >
                         <option value="present">Presente</option>
                         <option value="absent">Ausente</option>
@@ -281,7 +281,7 @@ export default function AttendancePage() {
                         value={rows[student.id]?.note || ""}
                         onChange={(e) => handleNoteChange(student.id, e.target.value)}
                         placeholder="Motivo u observación"
-                        style={styles.input}
+                        className={styles.input}
                       />
                     </td>
                   </tr>
@@ -290,8 +290,8 @@ export default function AttendancePage() {
             </table>
           </div>
 
-          <div style={styles.actions}>
-            <button style={styles.primaryButton} onClick={handleSave} disabled={saving}>
+          <div className={styles.actions}>
+            <button className={styles.primaryButton} onClick={handleSave} disabled={saving}>
               {saving ? "Guardando..." : "Guardar asistencia"}
             </button>
           </div>
@@ -301,100 +301,3 @@ export default function AttendancePage() {
   );
 }
 
-const styles = {
-  page: { minHeight: "100vh", background: "#f1f5f9", padding: 32 },
-  header: {
-    background: "#fff",
-    borderRadius: 24,
-    padding: 24,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-    marginBottom: 24,
-    display: "flex",
-    justifyContent: "space-between",
-    gap: 16,
-    alignItems: "center",
-    flexWrap: "wrap",
-  },
-  badge: { margin: 0, fontSize: 13, color: "#64748b", fontWeight: 600 },
-  title: { margin: "6px 0", fontSize: 32, color: "#0f172a" },
-  subtitle: { margin: 0, color: "#475569" },
-  filters: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-    gap: 16,
-    marginBottom: 20,
-  },
-  filterBox: {
-    background: "#fff",
-    borderRadius: 20,
-    padding: 16,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-    display: "flex",
-    flexDirection: "column",
-    gap: 8,
-  },
-  summaryCard: {
-    background: "#fff",
-    borderRadius: 20,
-    padding: 16,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-    display: "flex",
-    alignItems: "center",
-  },
-  input: {
-    width: "100%",
-    padding: "12px 14px",
-    borderRadius: 12,
-    border: "1px solid #cbd5e1",
-    fontSize: 14,
-  },
-  tableWrapper: {
-    background: "#fff",
-    borderRadius: 24,
-    padding: 18,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-    overflowX: "auto",
-  },
-  table: { width: "100%", borderCollapse: "collapse" },
-  actions: { marginTop: 20, display: "flex", justifyContent: "flex-end" },
-  primaryButton: {
-    border: "none",
-    background: "#0f172a",
-    color: "#fff",
-    padding: "12px 16px",
-    borderRadius: 12,
-    cursor: "pointer",
-    fontWeight: 600,
-  },
-  secondaryButton: {
-    border: "1px solid #cbd5e1",
-    background: "#fff",
-    color: "#0f172a",
-    padding: "12px 16px",
-    borderRadius: 12,
-    cursor: "pointer",
-    fontWeight: 600,
-  },
-  successBox: {
-    background: "#dcfce7",
-    color: "#166534",
-    borderRadius: 16,
-    padding: 14,
-    marginBottom: 16,
-    fontWeight: 600,
-  },
-  errorBox: {
-    background: "#fee2e2",
-    color: "#991b1b",
-    borderRadius: 16,
-    padding: 14,
-    marginBottom: 16,
-    fontWeight: 600,
-  },
-  box: {
-    background: "#fff",
-    borderRadius: 20,
-    padding: 30,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-  },
-};

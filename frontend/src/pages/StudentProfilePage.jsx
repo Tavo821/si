@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { supabase } from "../services/supabaseClient";
 import { buildAcademicSnapshot, getTodayLocalDate } from "../utils/academic";
+import styles from './StudentProfilePage.module.css'
 
 export default function StudentProfilePage() {
   const { studentId } = useParams();
@@ -143,22 +144,22 @@ export default function StudentProfilePage() {
   }, [snapshot]);
 
   return (
-    <div style={styles.page}>
-      <header style={styles.header}>
+    <div className={styles.page}>
+      <header className={styles.header}>
         <div>
-          <p style={styles.badge}>Perfil individual</p>
-          <h1 style={styles.title}>{student?.full_name || "Estudiante"}</h1>
-          <p style={styles.subtitle}>{gradeName}</p>
+          <p className={styles.badge}>Perfil individual</p>
+          <h1 className={styles.title}>{student?.full_name || "Estudiante"}</h1>
+          <p className={styles.subtitle}>{gradeName}</p>
         </div>
 
-        <div style={styles.headerButtons}>
+        <div className={styles.headerButtons}>
           <select
             value={currentBimester}
             onChange={(e) => {
               setCurrentBimester(Number(e.target.value));
               setDisciplineForm((prev) => ({ ...prev, bimester: Number(e.target.value) }));
             }}
-            style={styles.input}
+            className={styles.input}
           >
             <option value={1}>Bimestre 1</option>
             <option value={2}>Bimestre 2</option>
@@ -166,57 +167,57 @@ export default function StudentProfilePage() {
             <option value={4}>Bimestre 4</option>
           </select>
 
-          <button style={styles.secondaryButton} onClick={fetchStudentData}>
+          <button className={styles.secondaryButton} onClick={fetchStudentData}>
             Actualizar
           </button>
-          <button style={styles.primaryButton} onClick={() => navigate(-1)}>
+          <button className={styles.primaryButton} onClick={() => navigate(-1)}>
             Volver
           </button>
         </div>
       </header>
 
-      {message && <div style={styles.successBox}>{message}</div>}
-      {error && <div style={styles.errorBox}>{error}</div>}
-      {loading && <div style={styles.box}>Cargando perfil...</div>}
+      {message && <div className={styles.successBox}>{message}</div>}
+      {error && <div className={styles.errorBox}>{error}</div>}
+      {loading && <div className={styles.box}>Cargando perfil...</div>}
 
       {!loading && student && snapshot && (
         <>
-          <div style={styles.grid}>
-            <div style={styles.card}>
-              <p style={styles.cardLabel}>Nota B{currentBimester}</p>
-              <h2 style={styles.bigNumber}>{snapshot.currentBimesterNote}</h2>
+          <div className={styles.grid}>
+            <div className={styles.card}>
+              <p className={styles.cardLabel}>Nota B{currentBimester}</p>
+              <h2 className={styles.bigNumber}>{snapshot.currentBimesterNote}</h2>
             </div>
 
-            <div style={styles.card}>
-              <p style={styles.cardLabel}>Le falta para ganar B{currentBimester}</p>
-              <h2 style={styles.bigNumber}>{snapshot.pointsNeededToPassBimester}</h2>
+            <div className={styles.card}>
+              <p className={styles.cardLabel}>Le falta para ganar B{currentBimester}</p>
+              <h2 className={styles.bigNumber}>{snapshot.pointsNeededToPassBimester}</h2>
             </div>
 
-            <div style={styles.card}>
-              <p style={styles.cardLabel}>Descuento disciplina B{currentBimester}</p>
-              <h2 style={styles.bigNumber}>{snapshot.currentDisciplineDiscount}</h2>
+            <div className={styles.card}>
+              <p className={styles.cardLabel}>Descuento disciplina B{currentBimester}</p>
+              <h2 className={styles.bigNumber}>{snapshot.currentDisciplineDiscount}</h2>
             </div>
 
-            <div style={styles.card}>
-              <p style={styles.cardLabel}>Promedio final</p>
-              <h2 style={styles.bigNumber}>{snapshot.finalAverage}</h2>
+            <div className={styles.card}>
+              <p className={styles.cardLabel}>Promedio final</p>
+              <h2 className={styles.bigNumber}>{snapshot.finalAverage}</h2>
             </div>
 
-            <div style={styles.card}>
-              <p style={styles.cardLabel}>Nota final</p>
-              <h2 style={styles.bigNumber}>{snapshot.finalGrade}</h2>
+            <div className={styles.card}>
+              <p className={styles.cardLabel}>Nota final</p>
+              <h2 className={styles.bigNumber}>{snapshot.finalGrade}</h2>
             </div>
 
-            <div style={styles.card}>
-              <p style={styles.cardLabel}>Mejoría</p>
-              <h2 style={styles.mediumText}>{snapshot.improvementLabel}</h2>
-              <p style={styles.description}>{snapshot.improvementDescription}</p>
+            <div className={styles.card}>
+              <p className={styles.cardLabel}>Mejoría</p>
+              <h2 className={styles.mediumText}>{snapshot.improvementLabel}</h2>
+              <p className={styles.description}>{snapshot.improvementDescription}</p>
             </div>
           </div>
 
-          <div style={styles.sectionCard}>
+          <div className={styles.sectionCard}>
             <h2>Notas por bimestre</h2>
-            <table style={styles.table}>
+            <table className={styles.table}>
               <thead>
                 <tr>
                   <th>Bimestre</th>
@@ -241,16 +242,16 @@ export default function StudentProfilePage() {
             </table>
           </div>
 
-          <div style={styles.sectionGrid}>
-            <form style={styles.sectionCard} onSubmit={handleSaveDiscipline}>
+          <div className={styles.sectionGrid}>
+            <form className={styles.sectionCard} onSubmit={handleSaveDiscipline}>
               <h2>Registrar disciplina</h2>
 
-              <div style={styles.formGrid}>
+              <div className={styles.formGrid}>
                 <select
                   name="bimester"
                   value={disciplineForm.bimester}
                   onChange={handleDisciplineChange}
-                  style={styles.input}
+                  className={styles.input}
                 >
                   <option value={1}>Bimestre 1</option>
                   <option value={2}>Bimestre 2</option>
@@ -263,7 +264,7 @@ export default function StudentProfilePage() {
                   name="discipline_date"
                   value={disciplineForm.discipline_date}
                   onChange={handleDisciplineChange}
-                  style={styles.input}
+                  className={styles.input}
                 />
 
                 <input
@@ -274,7 +275,7 @@ export default function StudentProfilePage() {
                   value={disciplineForm.points_discount}
                   onChange={handleDisciplineChange}
                   placeholder="Puntos a descontar"
-                  style={styles.input}
+                  className={styles.input}
                 />
 
                 <input
@@ -283,17 +284,17 @@ export default function StudentProfilePage() {
                   value={disciplineForm.reason}
                   onChange={handleDisciplineChange}
                   placeholder="Motivo"
-                  style={styles.input}
+                  className={styles.input}
                   required
                 />
               </div>
 
-              <button style={styles.primaryButton} type="submit" disabled={savingDiscipline}>
+              <button className={styles.primaryButton} type="submit" disabled={savingDiscipline}>
                 {savingDiscipline ? "Guardando..." : "Guardar disciplina"}
               </button>
             </form>
 
-            <div style={styles.sectionCard}>
+            <div className={styles.sectionCard}>
               <h2>Asistencia</h2>
               <p><strong>Asistencia:</strong> {student.attendance_percent}%</p>
               <p><strong>Faltas:</strong> {student.absences_count}</p>
@@ -301,12 +302,12 @@ export default function StudentProfilePage() {
             </div>
           </div>
 
-          <div style={styles.sectionCard}>
+          <div className={styles.sectionCard}>
             <h2>Historial de disciplina</h2>
             {discipline.length === 0 ? (
               <p>No hay descuentos por disciplina registrados.</p>
             ) : (
-              <table style={styles.table}>
+              <table className={styles.table}>
                 <thead>
                   <tr>
                     <th>Fecha</th>
@@ -329,12 +330,12 @@ export default function StudentProfilePage() {
             )}
           </div>
 
-          <div style={styles.sectionCard}>
+          <div className={styles.sectionCard}>
             <h2>Historial de asistencia</h2>
             {attendance.length === 0 ? (
               <p>No hay asistencia registrada todavía.</p>
             ) : (
-              <table style={styles.table}>
+              <table className={styles.table}>
                 <thead>
                   <tr>
                     <th>Fecha</th>
@@ -361,106 +362,3 @@ export default function StudentProfilePage() {
     </div>
   );
 }
-
-const styles = {
-  page: { minHeight: "100vh", background: "#f1f5f9", padding: 32 },
-  header: {
-    background: "#ffffff",
-    borderRadius: 24,
-    padding: 24,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-    marginBottom: 24,
-    display: "flex",
-    justifyContent: "space-between",
-    gap: 16,
-    alignItems: "center",
-    flexWrap: "wrap",
-  },
-  badge: { margin: 0, fontSize: 13, color: "#64748b", fontWeight: 600 },
-  title: { margin: "6px 0", fontSize: 32, color: "#0f172a" },
-  subtitle: { margin: 0, color: "#475569" },
-  headerButtons: { display: "flex", gap: 12, flexWrap: "wrap" },
-  input: {
-    padding: "12px 14px",
-    borderRadius: 12,
-    border: "1px solid #cbd5e1",
-    fontSize: 14,
-  },
-  primaryButton: {
-    border: "none",
-    background: "#0f172a",
-    color: "#fff",
-    padding: "12px 16px",
-    borderRadius: 12,
-    cursor: "pointer",
-    fontWeight: 600,
-  },
-  secondaryButton: {
-    border: "1px solid #cbd5e1",
-    background: "#fff",
-    color: "#0f172a",
-    padding: "12px 16px",
-    borderRadius: 12,
-    cursor: "pointer",
-    fontWeight: 600,
-  },
-  successBox: {
-    background: "#dcfce7",
-    color: "#166534",
-    borderRadius: 16,
-    padding: 14,
-    marginBottom: 16,
-    fontWeight: 600,
-  },
-  errorBox: {
-    background: "#fee2e2",
-    color: "#991b1b",
-    borderRadius: 16,
-    padding: 14,
-    marginBottom: 16,
-    fontWeight: 600,
-  },
-  box: {
-    background: "#fff",
-    borderRadius: 20,
-    padding: 30,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-  },
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-    gap: 20,
-    marginBottom: 24,
-  },
-  sectionGrid: {
-    display: "grid",
-    gridTemplateColumns: "2fr 1fr",
-    gap: 20,
-    marginBottom: 24,
-  },
-  card: {
-    background: "#fff",
-    borderRadius: 24,
-    padding: 24,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-  },
-  sectionCard: {
-    background: "#fff",
-    borderRadius: 24,
-    padding: 24,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-    marginBottom: 24,
-    overflowX: "auto",
-  },
-  formGrid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-    gap: 12,
-    marginBottom: 16,
-  },
-  table: { width: "100%", borderCollapse: "collapse" },
-  cardLabel: { margin: 0, color: "#64748b", fontSize: 14, fontWeight: 600 },
-  bigNumber: { margin: "10px 0 0 0", fontSize: 36, color: "#0f172a" },
-  mediumText: { margin: "10px 0 0 0", fontSize: 22, color: "#0f172a" },
-  description: { marginTop: 12, color: "#475569", lineHeight: 1.5 },
-};

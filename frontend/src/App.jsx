@@ -1,5 +1,35 @@
+import { useEffect, useState } from "react";
 import AppRouter from "./routes/AppRouter";
 
 export default function App() {
-  return <AppRouter />;
+  const [theme, setTheme] = useState("light");
+
+  // 🔹 Cargar tema guardado
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    if (saved) {
+      setTheme(saved);
+    }
+  }, []);
+
+  // 🔹 Aplicar tema SIEMPRE que cambie
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  // 🔹 Solo cambia el estado
+  const toggleTheme = () => {
+    setTheme(theme === "light" ? "dark" : "light");
+  };
+
+  return (
+    <div>
+      <button onClick={toggleTheme}>
+        {theme === "light" ? "🌙 Oscuro" : "☀️ Claro"}
+      </button> 
+
+      <AppRouter />
+    </div>
+  );
 }
