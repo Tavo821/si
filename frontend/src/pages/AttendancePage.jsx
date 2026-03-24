@@ -1,3 +1,4 @@
+import { generarPDFAsistencia } from "../pdfAsistencia";
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { supabase } from "../services/supabaseClient";
@@ -290,11 +291,18 @@ export default function AttendancePage() {
             </table>
           </div>
 
-          <div style={styles.actions}>
-            <button style={styles.primaryButton} onClick={handleSave} disabled={saving}>
-              {saving ? "Guardando..." : "Guardar asistencia"}
-            </button>
-          </div>
+         <div style={styles.actions}>
+  <button
+    style={styles.secondaryButton}
+    onClick={() => generarPDFAsistencia(students, rows, attendanceDate)}
+  >
+    Descargar PDF
+  </button>
+
+  <button style={styles.primaryButton} onClick={handleSave} disabled={saving}>
+    {saving ? "Guardando..." : "Guardar asistencia"}
+  </button>
+</div>
         </>
       )}
     </div>
@@ -356,7 +364,12 @@ const styles = {
     overflowX: "auto",
   },
   table: { width: "100%", borderCollapse: "collapse" },
-  actions: { marginTop: 20, display: "flex", justifyContent: "flex-end" },
+  actions: {
+  marginTop: 20,
+  display: "flex",
+  justifyContent: "space-between", 
+  alignItems: "center",
+},
   primaryButton: {
     border: "none",
     background: "#0f172a",
@@ -367,9 +380,9 @@ const styles = {
     fontWeight: 600,
   },
   secondaryButton: {
-    border: "1px solid #cbd5e1",
-    background: "#fff",
-    color: "#0f172a",
+    border: "none",
+    background: "#0f172a",
+    color: "#fff",
     padding: "12px 16px",
     borderRadius: 12,
     cursor: "pointer",
