@@ -1,3 +1,4 @@
+import { generarPDFAsistencia } from "../pdfAsistencia";
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { supabase } from "../services/supabaseClient";
@@ -300,4 +301,3 @@ export default function AttendancePage() {
     </div>
   );
 }
-
