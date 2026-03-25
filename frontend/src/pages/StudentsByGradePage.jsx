@@ -184,11 +184,68 @@ export default function StudentsByGradePage() {
                       {student.full_name}
                     </td>
 
-                    {bimesterActivities.map((activity) => (
-                      <td key={activity.id}>
-                        {getScoreForStudent(student.id, activity.id)}
-                      </td>
-                    ))}
+                   {bimesterActivities.map((activity) => (
+  <td key={activity.id}>
+    <input
+      type="number"
+      min="0"
+      max={activity.total_points}
+      step="0.01"
+      value={getScoreForStudent(student.id, activity.id)}
+  onChange={(e) => {
+  const value = e.target.value;
+
+  setScores((prev) => {
+    const existing = prev.find(
+      (item) =>
+        Number(item.student_id) === Number(student.id) &&
+        Number(item.activity_id) === Number(activity.id)
+    );
+
+    if (existing) {
+      return prev.map((item) =>
+        Number(item.student_id) === Number(student.id) &&
+        Number(item.activity_id) === Number(activity.id)
+          ? { ...item, score: value }
+          : item
+      );
+    }
+
+    return [
+      ...prev,
+      {
+        student_id: student.id,
+        activity_id: activity.id,
+        score: value,
+      },
+    ];
+  });
+}}
+
+onBlur={async (e) => {
+  const value = e.target.value;
+
+  await supabase.from("scores").upsert(
+    {
+      activity_id: activity.id,
+      student_id: student.id,
+      score: Number(value),
+    },
+    { onConflict: "activity_id,student_id" }
+  );
+}}
+      style={{
+        width: "60px",
+        border: "none",
+        background: "transparent",
+        fontSize: "16px",
+        fontWeight: "500",
+        outline: "none",
+      }}
+    />
+  </td>
+))}
+                    
 
                     <td>
                       <strong>{item?.currentBimesterNote ?? 0}</strong>

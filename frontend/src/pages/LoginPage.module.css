@@ -72,3 +72,27 @@
   color: #b91c1c; 
   font-weight: 600;
 }
+
+.passwordContainer {
+  position: relative;
+}
+
+.passwordInput {
+  width: 100%;
+  padding: 14px 16px;
+  padding-right: 45px;
+  border-radius: 12px;
+  border: 1px solid var(--card);
+  outline: none;
+  font-size: 15px;
+   background: var(--bg);
+}
+
+.eye {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 18px;
+}

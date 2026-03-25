@@ -10,6 +10,7 @@ export default function LoginPage() {
   });
 
   const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false); // 👁 NUEVO
 
   const handleChange = (e) => {
     setForm((prev) => ({
@@ -22,6 +23,18 @@ export default function LoginPage() {
     e.preventDefault();
     setError("");
 
+    // VALIDACIÓN DE CAMPOS VACÍOS
+    if (!form.username) {
+      setError("El usuario es obligatorio");
+      return;
+    }
+
+    if (!form.password) {
+      setError("La contraseña es obligatoria");
+      return;
+    }
+
+    // VALIDACIÓN DE CREDENCIALES
     if (form.username === "junior" && form.password === "020820") {
       localStorage.setItem("token", "junior-token");
       localStorage.setItem(
@@ -56,14 +69,29 @@ export default function LoginPage() {
           onChange={handleChange}
         />
 
-        <input
-          className={styles.input}
-          type="password"
-          name="password"
-          placeholder="Contraseña"
-          value={form.password}
-          onChange={handleChange}
-        />
+
+        
+
+        {/* 🔐 PASSWORD CON OJITO */}
+        <div className={styles.passwordContainer}>
+          <input
+            
+            className={styles.passwordInput}
+            type={showPassword ? "text" : "password"}
+            name="password"
+            placeholder="Contraseña"
+            value={form.password}
+            onChange={handleChange}
+          />
+
+          <span
+            className={styles.eye}
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? "🙈" : "👁"}
+          </span>
+        </div>
+
 
         {error && <p className={styles.error}>{error}</p>}
 
@@ -71,12 +99,17 @@ export default function LoginPage() {
           Ingresar
         </button>
 
+
         <div className={styles.helpBox}>
           <p className={{ margin: 0 }}><strong>Usuario:</strong> junior</p>
           <p className={{ margin: "6px 0 0 0" }}><strong>Contraseña:</strong> 020820</p>
         </div>
+
+
       </form>
     </div>
   );
 }
+
+
 
