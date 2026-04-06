@@ -1,0 +1,146 @@
+.page {
+  min-height: 100vh;
+  background: var(--bg); 
+  padding: 32px;
+}
+
+.header {
+  background: var(--card); 
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.badge {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text); 
+  opacity: 0.7;
+  font-weight: 600;
+}
+
+.title {
+  margin: 6px 0;
+  font-size: 32px;
+  color: var(--text); 
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text); 
+  opacity: 0.8;
+}
+
+.sectionTitle {
+  margin-top: 0;
+  color: var(--text); 
+}
+
+.formCard {
+  background: var(--card); 
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  margin-bottom: 24px;
+}
+
+.listCard {
+  background: var(--card); 
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  overflow-x: auto;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--card); 
+  background: var(--bg); 
+  color: var(--text); 
+  font-size: 14px;
+}
+
+.primaryButton {
+  border: none;
+  background: var(--primary); 
+  color: white;
+  padding: 12px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.secondaryButton {
+  border: 1px solid var(--card); 
+  background: var(--card); 
+  color: var(--text); 
+  padding: 12px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.primaryMini {
+  border: none;
+  background: var(--primary); 
+  color: white;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.dangerMini {
+  border: none;
+  background: #dc2626;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.actionsInline {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.successBox {
+  background: var(--card); 
+  color: var(--text);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  border-left: 4px solid #22c55e; 
+}
+
+.errorBox {
+  background: var(--card); 
+  color: var(--text);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  border-left: 4px solid #ef4444; 
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text); 
+}

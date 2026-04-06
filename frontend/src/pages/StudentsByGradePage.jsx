@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { supabase } from "../services/supabaseClient";
 import { buildAcademicSnapshot } from "../utils/academic";
+import styles from './StudentsByGradePage.module.css'
 
 export default function StudentsByGradePage() {
   const { gradeId } = useParams();
@@ -118,21 +119,21 @@ export default function StudentsByGradePage() {
   };
 
   return (
-    <div style={styles.page}>
-      <header style={styles.header}>
+    <div className={styles.page}>
+      <header className={styles.header}>
         <div>
-          <p style={styles.badge}>Libro de notas</p>
-          <h1 style={styles.title}>{gradeName}</h1>
-          <p style={styles.subtitle}>
+          <p className={styles.badge}>Libro de notas</p>
+          <h1 className={styles.title}>{gradeName}</h1>
+          <p className={styles.subtitle}>
             Aquí se muestran las actividades creadas del bimestre y la nota del bimestre por estudiante.
           </p>
         </div>
 
-        <div style={styles.headerButtons}>
+        <div className={styles.headerButtons}>
           <select
             value={bimester}
             onChange={(e) => setBimester(e.target.value)}
-            style={styles.input}
+            className={styles.input}
           >
             <option value={1}>Bimestre 1</option>
             <option value={2}>Bimestre 2</option>
@@ -140,18 +141,18 @@ export default function StudentsByGradePage() {
             <option value={4}>Bimestre 4</option>
           </select>
 
-          <button style={styles.secondaryButton} onClick={() => navigate("/grados")}>
+          <button className={styles.secondaryButton} onClick={() => navigate("/grados")}>
             Volver
           </button>
         </div>
       </header>
 
-      {error && <div style={styles.errorBox}>{error}</div>}
-      {loading && <div style={styles.box}>Cargando libro de notas...</div>}
+      {error && <div className={styles.errorBox}>{error}</div>}
+      {loading && <div className={styles.box}>Cargando libro de notas...</div>}
 
       {!loading && (
-        <div style={styles.tableWrapper}>
-          <table style={styles.table}>
+        <div className={styles.tableWrapper}>
+          <table className={styles.table}>
             <thead>
               <tr>
                 <th>No.</th>
@@ -177,7 +178,7 @@ export default function StudentsByGradePage() {
                     <td>{index + 1}</td>
 
                     <td
-                      style={styles.clickableName}
+                      className={styles.clickableName}
                       onClick={() => goToProfile(student.id)}
                     >
                       {student.full_name}
@@ -252,7 +253,7 @@ onBlur={async (e) => {
 
                     <td>
                       <button
-                        style={styles.primaryMini}
+                        className={styles.primaryMini}
                         onClick={() => goToProfile(student.id)}
                       >
                         Ver perfil
@@ -269,96 +270,3 @@ onBlur={async (e) => {
   );
 }
 
-const styles = {
-  page: {
-    minHeight: "100vh",
-    background: "#f1f5f9",
-    padding: 32,
-  },
-  header: {
-    background: "#fff",
-    borderRadius: 24,
-    padding: 24,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-    marginBottom: 24,
-    display: "flex",
-    justifyContent: "space-between",
-    gap: 16,
-    alignItems: "center",
-    flexWrap: "wrap",
-  },
-  badge: {
-    margin: 0,
-    fontSize: 13,
-    color: "#64748b",
-    fontWeight: 600,
-  },
-  title: {
-    margin: "6px 0",
-    fontSize: 32,
-    color: "#0f172a",
-  },
-  subtitle: {
-    margin: 0,
-    color: "#475569",
-  },
-  headerButtons: {
-    display: "flex",
-    gap: 12,
-    flexWrap: "wrap",
-  },
-  tableWrapper: {
-    background: "#fff",
-    borderRadius: 24,
-    padding: 18,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-    overflowX: "auto",
-  },
-  table: {
-    width: "100%",
-    borderCollapse: "collapse",
-  },
-  input: {
-    padding: "12px 14px",
-    borderRadius: 12,
-    border: "1px solid #cbd5e1",
-    fontSize: 14,
-  },
-  secondaryButton: {
-    border: "1px solid #cbd5e1",
-    background: "#fff",
-    color: "#0f172a",
-    padding: "12px 16px",
-    borderRadius: 12,
-    cursor: "pointer",
-    fontWeight: 600,
-  },
-  primaryMini: {
-    border: "none",
-    background: "#0f172a",
-    color: "#fff",
-    padding: "8px 12px",
-    borderRadius: 10,
-    cursor: "pointer",
-  },
-  clickableName: {
-    cursor: "pointer",
-    fontWeight: "700",
-    color: "#0f172a",
-    textDecoration: "underline",
-  },
-  box: {
-    background: "#fff",
-    borderRadius: 20,
-    padding: 30,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-  },
-  errorBox: {
-    background: "#fee2e2",
-    color: "#991b1b",
-    borderRadius: 16,
-    padding: 14,
-    marginBottom: 16,
-    fontWeight: 600,
-  },
-};

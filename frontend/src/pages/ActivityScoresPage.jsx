@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { supabase } from "../services/supabaseClient";
 import { buildAcademicSnapshot } from "../utils/academic";
+import styles from './ActivitiesScores.module.css';
 
 export default function ActivityScoresPage() {
   const { gradeId, activityId } = useParams();
@@ -179,34 +180,34 @@ export default function ActivityScoresPage() {
   };
 
   return (
-    <div style={styles.page}>
-      <header style={styles.header}>
+    <div className={styles.page}>
+      <header className={styles.header}>
         <div>
-          <p style={styles.badge}>Calificación de actividad</p>
-          <h1 style={styles.title}>{activity?.title || activityTitleFromState}</h1>
-          <p style={styles.subtitle}>
+          <p className={styles.badge}>Calificación de actividad</p>
+          <h1 className={styles.title}>{activity?.title || activityTitleFromState}</h1>
+          <p className={styles.subtitle}>
             {gradeName} · Punteo total: {activity?.total_points || 0}
           </p>
         </div>
 
-        <div style={styles.headerButtons}>
-          <div style={styles.previewCard}>
+        <div className={styles.headerButtons}>
+          <div className={styles.previewCard}>
             <strong>Promedio de esta actividad:</strong> {averagePreview}
           </div>
-          <button style={styles.secondaryButton} onClick={() => navigate(-1)}>
+          <button className={styles.secondaryButton} onClick={() => navigate(-1)}>
             Volver
           </button>
         </div>
       </header>
 
-      {message && <div style={styles.successBox}>{message}</div>}
-      {error && <div style={styles.errorBox}>{error}</div>}
-      {loading && <div style={styles.box}>Cargando datos...</div>}
+      {message && <div className={styles.successBox}>{message}</div>}
+      {error && <div className={styles.errorBox}>{error}</div>}
+      {loading && <div className={styles.box}>Cargando datos...</div>}
 
       {!loading && (
         <>
-          <div style={styles.tableWrapper}>
-            <table style={styles.table}>
+          <div className={styles.tableWrapper}>
+            <table className={styles.table}>
               <thead>
                 <tr>
                   <th>No.</th>
@@ -235,6 +236,9 @@ export default function ActivityScoresPage() {
                           return;
                         }
 
+                        className={styles,input}
+
+
                         value = parseFloat(value);
 
                         const max = activity?.total_points;
@@ -255,6 +259,7 @@ export default function ActivityScoresPage() {
                           handleScoreChange(student.id, e.target.value)
                         }*/
                         style={styles.input}
+ 
                       />
                     </td>
                     <td>
@@ -265,7 +270,7 @@ export default function ActivityScoresPage() {
                           handleNoteChange(student.id, e.target.value)
                         }
                         placeholder="Observación"
-                        style={styles.input}
+                        className={styles.input}
                       />
                     </td>
                   </tr>
@@ -274,8 +279,8 @@ export default function ActivityScoresPage() {
             </table>
           </div>
 
-          <div style={styles.actions}>
-            <button style={styles.primaryButton} onClick={handleSave} disabled={saving}>
+          <div className={styles.actions}>
+            <button className={styles.primaryButton} onClick={handleSave} disabled={saving}>
               {saving ? "Guardando..." : "Guardar notas"}
             </button>
           </div>
@@ -285,111 +290,3 @@ export default function ActivityScoresPage() {
   );
 }
 
-const styles = {
-  page: {
-    minHeight: "100vh",
-    background: "#f1f5f9",
-    padding: 32,
-  },
-  header: {
-    background: "#fff",
-    borderRadius: 24,
-    padding: 24,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-    marginBottom: 24,
-    display: "flex",
-    justifyContent: "space-between",
-    gap: 16,
-    alignItems: "center",
-    flexWrap: "wrap",
-  },
-  badge: {
-    margin: 0,
-    fontSize: 13,
-    color: "#64748b",
-    fontWeight: 600,
-  },
-  title: {
-    margin: "6px 0",
-    fontSize: 32,
-    color: "#0f172a",
-  },
-  subtitle: {
-    margin: 0,
-    color: "#475569",
-  },
-  headerButtons: {
-    display: "flex",
-    gap: 12,
-    flexWrap: "wrap",
-    alignItems: "center",
-  },
-  previewCard: {
-    background: "#e2e8f0",
-    borderRadius: 12,
-    padding: "12px 14px",
-  },
-  input: {
-    width: "100%",
-    padding: "12px 14px",
-    borderRadius: 12,
-    border: "1px solid #cbd5e1",
-    fontSize: 14,
-  },
-  tableWrapper: {
-    background: "#fff",
-    borderRadius: 24,
-    padding: 18,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-    overflowX: "auto",
-  },
-  table: {
-    width: "100%",
-    borderCollapse: "collapse",
-  },
-  actions: {
-    marginTop: 20,
-    display: "flex",
-    justifyContent: "flex-end",
-  },
-  primaryButton: {
-    border: "none",
-    background: "#0f172a",
-    color: "#fff",
-    padding: "12px 16px",
-    borderRadius: 12,
-    cursor: "pointer",
-    fontWeight: 600,
-  },
-  secondaryButton: {
-    border: "1px solid #cbd5e1",
-    background: "#fff",
-    color: "#0f172a",
-    padding: "12px 16px",
-    borderRadius: 12,
-    cursor: "pointer",
-    fontWeight: 600,
-  },
-  successBox: {
-    background: "#dcfce7",
-    color: "#166534",
-    borderRadius: 16,
-    padding: 14,
-    marginBottom: 16,
-    fontWeight: 600,
-  },
-  errorBox: {
-    background: "#fee2e2",
-    color: "#991b1b",
-    borderRadius: 16,
-    padding: 14,
-    marginBottom: 16,
-    fontWeight: 600,
-  },
-  box: {
-    background: "#fff",
-    borderRadius: 20,
-    padding: 30,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-  },
-};
