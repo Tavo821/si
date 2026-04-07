@@ -14,9 +14,13 @@ if (!supabaseServiceRoleKey) {
   throw new Error("Falta SUPABASE_SERVICE_ROLE_KEY en backend/.env");
 }
 
-export const supabase = createClient(supabaseUrl, supabaseServiceRoleKey, {
-  auth: {
-    persistSession: false,
-    autoRefreshToken: false,
-  },
-});
+export const supabase = createClient(
+  supabaseUrl,
+  supabaseServiceRoleKey,
+  {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+    },
+  }
+);

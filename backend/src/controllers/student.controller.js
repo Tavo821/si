@@ -12,12 +12,26 @@ export const getStudentsByGrade = async (req, res) => {
       .order("full_name", { ascending: true });
 
     if (error) {
-      return errorResponse(res, "No se pudieron obtener los estudiantes", 500, error.message);
+      return errorResponse(
+        res,
+        "No se pudieron obtener los estudiantes",
+        500,
+        error.message
+      );
     }
 
-    return successResponse(res, data, "Estudiantes obtenidos correctamente");
+    return successResponse(
+      res,
+      data,
+      "Estudiantes obtenidos correctamente"
+    );
   } catch (error) {
-    return errorResponse(res, "Error al obtener estudiantes", 500, error.message);
+    return errorResponse(
+      res,
+      "Error al obtener estudiantes",
+      500,
+      error.message
+    );
   }
 };
 
@@ -32,11 +46,25 @@ export const getStudentById = async (req, res) => {
       .single();
 
     if (error) {
-      return errorResponse(res, "No se pudo obtener el estudiante", 500, error.message);
+      return errorResponse(
+        res,
+        "No se pudo obtener el estudiante",
+        500,
+        error.message
+      );
     }
 
-    return successResponse(res, data, "Estudiante obtenido correctamente");
+    return successResponse(
+      res,
+      data,
+      "Estudiante obtenido correctamente"
+    );
   } catch (error) {
-    return errorResponse(res, "Error al obtener estudiante", 500, error.message);
+    return errorResponse(
+      res,
+      "Error al obtener estudiante",
+      500,
+      error.message
+    );
   }
 };
