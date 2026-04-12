@@ -17,9 +17,13 @@ export default function AttendancePage() {
   const location = useLocation();
   const gradeName = location.state?.gradeName || "Grado";
 
+  const attendanceStorageKey = `grade:${gradeId}:attendanceBimester`;
+  const attendanceStoredBimester = Number(localStorage.getItem(attendanceStorageKey) ?? 1);
+  const attendanceQueryBimester = Number(new URLSearchParams(location.search).get("bimester") ?? location.state?.currentBimester ?? attendanceStoredBimester ?? 1);
+
   const [students, setStudents] = useState([]);
   const [attendanceDate, setAttendanceDate] = useState(getTodayLocalDate());
-  const [bimester, setBimester] = useState(1);
+  const [bimester, setBimester] = useState(attendanceQueryBimester);
   const [rows, setRows] = useState({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -29,6 +33,15 @@ export default function AttendancePage() {
   useEffect(() => {
     fetchStudents();
   }, [gradeId]);
+
+  useEffect(() => {
+    const nextBimester = Number(new URLSearchParams(location.search).get("bimester") ?? location.state?.currentBimester ?? localStorage.getItem(attendanceStorageKey) ?? 1);
+    setBimester(nextBimester);
+  }, [gradeId, location.search, location.state?.currentBimester, attendanceStorageKey]);
+
+  useEffect(() => {
+    localStorage.setItem(attendanceStorageKey, String(bimester));
+  }, [attendanceStorageKey, bimester]);
 
   useEffect(() => {
     if (students.length > 0) {
@@ -229,7 +242,18 @@ export default function AttendancePage() {
           <label>Bimestre</label>
           <select
             value={bimester}
-            onChange={(e) => setBimester(e.target.value)}
+            onChange={(e) => {
+              const value = Number(e.target.value);
+              setBimester(value);
+              localStorage.setItem(attendanceStorageKey, String(value));
+              navigate(`${location.pathname}?bimester=${value}`, {
+                replace: true,
+                state: {
+                  ...location.state,
+                  currentBimester: value,
+                },
+              });
+            }}
             className={styles.input}
           >
             <option value={1}>Bimestre 1</option>
