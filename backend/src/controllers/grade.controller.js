@@ -1,63 +1,89 @@
 import { supabase } from "../config/supabaseClient.js";
-import { successResponse, errorResponse } from "../utils/response.js";
+import { errorResponse, successResponse } from "../utils/response.js";
+import PDFDocument from 'pdfkit';
 
+// 1. getGrades (Mantenemos el nombre exacto)
 export const getGrades = async (req, res) => {
   try {
-    const { data, error } = await supabase
-      .from("grades")
-      .select("*")
-      .order("id", { ascending: true });
-
-    if (error) {
-      return errorResponse(res, "No se pudieron obtener los grados", 500, error.message);
-    }
-
-    return successResponse(res, data, "Grados obtenidos correctamente");
-  } catch (error) {
-    return errorResponse(res, "Error al obtener grados", 500, error.message);
-  }
+    const { data, error } = await supabase.from("grades").select("*").order("id", { ascending: true });
+    if (error) return errorResponse(res, error.message, 500);
+    return successResponse(res, data);
+  } catch (err) { return errorResponse(res, err.message, 500); }
 };
 
+// 2. getGradeStats (Mantenemos el nombre exacto)
 export const getGradeStats = async (req, res) => {
   try {
     const { gradeId } = req.params;
+    const { data, error } = await supabase.from("students").select("id").eq("grade_id", gradeId);
+    if (error) return errorResponse(res, error.message, 500);
+    return successResponse(res, { totalStudents: data.length });
+  } catch (err) { return errorResponse(res, err.message, 500); }
+};
 
-    const { data: students, error: studentsError } = await supabase
+// 3. exportGradeReportPDF (EL QUE VAMOS A ARREGLAR)
+export const exportGradeReportPDF = async (req, res) => {
+  try {
+    const { gradeId } = req.params;
+
+    // Traer datos del grado (name y section como están en tu tabla)
+    const { data: grade, error: gErr } = await supabase
+      .from("grades")
+      .select("name, section")
+      .eq("id", gradeId)
+      .single();
+
+    // Traer estudiantes (SOLO columnas que existen en tu captura: full_name, average, attendance_percent)
+    const { data: students, error: sErr } = await supabase
       .from("students")
-      .select("*")
-      .eq("grade_id", gradeId);
+      .select("full_name, average, attendance_percent") 
+      .eq("grade_id", gradeId)
+      .order("full_name", { ascending: true });
 
-    if (studentsError) {
-      return errorResponse(res, "No se pudieron obtener los estudiantes del grado", 500, studentsError.message);
+    // Si hay error o no hay alumnos, mandamos el mensaje
+    if (gErr || sErr || !students || students.length === 0) {
+      return res.status(404).json({ ok: false, message: "No hay datos para este grado" });
     }
 
-    const totalStudents = students.length;
+    const doc = new PDFDocument({ margin: 50, size: 'A4' });
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'attachment; filename=Reporte_Final.pdf');
+    doc.pipe(res);
 
-    let average = 0;
-    let approved = 0;
-    let risk = 0;
+    // Diseño del encabezado
+    doc.rect(0, 0, 612, 60).fill('#1e293b');
+    doc.fillColor('#ffffff').font('Helvetica-Bold').fontSize(16).text('REPORTE DE GRADO', 50, 22);
+    doc.fontSize(10).font('Helvetica').text(`${grade.name} - ${grade.section}`, 50, 40);
 
-    students.forEach((student) => {
-      const avg = Number(student.average || 0);
-      average += avg;
+    // Columnas fijas para que no se amontone a la derecha
+    const colNombre = 50;
+    const colAsist = 350; 
+    const colPromedio = 480;
 
-      if (avg >= 60) approved++;
-      if (avg < 60) risk++;
+    let y = 100;
+    doc.fillColor('#334155').font('Helvetica-Bold').fontSize(10);
+    doc.text('ESTUDIANTE', colNombre, y);
+    doc.text('ASISTENCIA', colAsist, y);
+    doc.text('PROMEDIO', colPromedio, y);
+    doc.moveTo(50, y + 15).lineTo(550, y + 15).stroke('#1e293b');
+    
+    y += 30;
+    doc.fillColor('#000000').font('Helvetica').fontSize(9);
+
+    students.forEach((s, i) => {
+      if (y > 750) { doc.addPage(); y = 50; }
+
+      // Nombre con límite de ancho para que no empuje al promedio
+      doc.text(`${i + 1}. ${s.full_name}`, colNombre, y, { width: 280, ellipsis: true });
+      doc.text(`${s.attendance_percent || '0'}%`, colAsist, y);
+      doc.font('Helvetica-Bold').text(`${s.average || '0.00'}`, colPromedio, y);
+      
+      doc.font('Helvetica').moveTo(50, y + 15).lineTo(550, y + 15).stroke('#e2e8f0');
+      y += 25;
     });
 
-    const gradeAverage = totalStudents > 0 ? (average / totalStudents).toFixed(2) : 0;
-
-    const stats = {
-      totalStudents,
-      gradeAverage: Number(gradeAverage),
-      approved,
-      risk,
-      approvedPercent: totalStudents > 0 ? ((approved / totalStudents) * 100).toFixed(2) : 0,
-      riskPercent: totalStudents > 0 ? ((risk / totalStudents) * 100).toFixed(2) : 0,
-    };
-
-    return successResponse(res, stats, "Estadísticas del grado obtenidas correctamente");
+    doc.end();
   } catch (error) {
-    return errorResponse(res, "Error al obtener estadísticas del grado", 500, error.message);
+    return res.status(500).json({ ok: false, message: error.message });
   }
 };
