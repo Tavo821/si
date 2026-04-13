@@ -1,11 +1,12 @@
 import { Router } from "express";
 import { login } from "../controllers/auth.controller.js";
-import { getGrades, getGradeStats } from "../controllers/grade.controller.js";
 import { getStudentsByGrade, getStudentById } from "../controllers/student.controller.js";
 import {
     getActivities,
     createActivity,
-    deleteActivity
+    deleteActivity,
+    getGrades,
+    getGradeStats
 } from "../controllers/grade.controller.js";
 
 const router = Router();
