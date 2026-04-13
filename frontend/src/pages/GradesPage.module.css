@@ -1,14 +1,14 @@
 .page {
   min-height: 100vh;
-  background: var(--bg);
+  background: linear-gradient(135deg, #020617, #0f172a, #1e293b);
   padding: 32px;
 }
-
 .header {
-  background: var(--card);
+  background: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(12px);
   border-radius: 24px;
   padding: 24px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
   margin-bottom: 24px;
   display: flex;
   justify-content: space-between;
@@ -24,34 +24,57 @@
   opacity: 0.7;
   font-weight: 600;
 }
-
 .title {
-  margin: 6px 0;
-  font-size: 32px;
-  color: var(--text);
+  font-size: 38px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa, #93c5fd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
 }
-
 .subtitle {
-  margin: 0;
-  color: var(--text);
-  opacity: 0.8;
-  max-width: 700px;
+  color: #94a3b8;
+  font-size: 15px;
 }
+.header {
+  background: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: 24px;
 
-.headerButtons {
+  /* 🔥 borde moderno */
+  border: 1px solid rgba(59, 130, 246, 0.3);
+
+  /* sombra más pro */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+
   display: flex;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
   flex-wrap: wrap;
 }
-
+.header:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 15px 40px rgba(59, 130, 246, 0.3);
+}
 .logoutButton {
-  border: none;
-  background: var(--primary);
-  color: white;
+  border: 2px solid rgba(239, 68, 68, 0.6); /* rojo suave */
+  background: transparent;
+  color: #f87171;
   padding: 12px 16px;
-  border-radius: 12px;
+  border-radius: 14px;
   cursor: pointer;
   font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.logoutButton:hover {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(239, 68, 68, 0.4);
 }
 
 .grid {
@@ -61,10 +84,17 @@
 }
 
 .card {
-  background: var(--card);
-  border-radius: 24px;
-  padding: 22px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
 }
 
 .cardTop {
@@ -81,11 +111,12 @@
   font-size: 13px;
   font-weight: 600;
 }
-
 .cardTitle {
-  margin: 6px 0 0 0;
-  color: var(--text);
-  font-size: 24px;
+  font-size: 28px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #3b82f6, #93c5fd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .iconCircle {
@@ -111,38 +142,42 @@
   flex-direction: column;
   gap: 10px;
 }
-
 .primaryButton {
-  border: none;
-  background: var(--primary);
+  background: linear-gradient(90deg, #3b82f6, #2563eb);
   color: white;
   padding: 12px 16px;
-  border-radius: 12px;
+  border-radius: 14px;
+  border: none;
   cursor: pointer;
   font-weight: 600;
+  transition: all 0.3s ease;
 }
 
-.secondaryButton {
-  border: 1px solid var(--card);
-  background: var(--card);
-  color: var(--text);
+.primaryButton:hover {
+  transform: scale(1.08);
+  box-shadow: 0 10px 25px rgba(59, 130, 246, 0.5);
+}
+.secondaryButton,
+.secondaryButtonFull {
+  border: 2px solid rgba(59, 130, 246, 0.5); /* borde azul */
+  background: transparent;
+  color: #e2e8f0;
   padding: 12px 16px;
-  border-radius: 12px;
+  border-radius: 14px;
   cursor: pointer;
   font-weight: 600;
+  transition: all 0.3s ease;
 }
 
 .secondaryButtonFull {
-  border: 1px solid var(--card);
-  background: var(--card);
-  color: var(--text);
-  padding: 12px 16px;
-  border-radius: 12px;
-  cursor: pointer;
-  font-weight: 600;
   width: 100%;
 }
-
+.secondaryButton:hover,
+.secondaryButtonFull:hover {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.1);
+  transform: scale(1.05);
+}
 .box {
   background: var(--card);
   border-radius: 20px;

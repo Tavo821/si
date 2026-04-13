@@ -116,16 +116,6 @@ export default function GradesPage() {
                     Actividades / Notas
                   </button>
 
-                  <button
-                    className={styles.secondaryButtonFull}
-                    onClick={() =>
-                      navigate(`/grados/${grade.id}/estadisticas`, {
-                        state: { gradeName },
-                      })
-                    }
-                  >
-                    Estadísticas generales
-                  </button>
                 </div>
               </div>
             );
