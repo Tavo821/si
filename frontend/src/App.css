@@ -5,7 +5,7 @@
   text-align: center;
 }
 
-
+/* 🔹 LOGO */
 .logo {
   height: 6em;
   padding: 1.5em;
@@ -29,22 +29,66 @@
   }
 }
 
-
 @media (prefers-reduced-motion: no-preference) {
   a:nth-of-type(2) .logo {
     animation: logo-spin infinite 20s linear;
   }
 }
 
+/* 🔥 BOTÓN DE TEMA (MEJORADO) */
+.themeButton {
+  position: fixed;
+  top: 20px;
+  left: 20px;
 
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 14px;
+  border-radius: 12px;
+
+  background: var(--card);
+  color: var(--text);
+
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  backdrop-filter: blur(6px);
+
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+
+  transition: all 0.25s ease;
+}
+
+/* ✨ HOVER moderno */
+.themeButton:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+  transform: translateY(-1px);
+}
+
+/* 🌗 CAMBIO SEGÚN TEMA */
+:root[data-theme="light"] .themeButton {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+:root[data-theme="dark"] .themeButton {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+
+/* 🔹 CARD */
 .card {
   padding: 2em;
   background-color: var(--card);
   color: var(--text);
-  border-radius: 10px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 
-
+/* 🔹 TEXTO */
 .read-the-docs {
   color: var(--text);
   opacity: 0.6;
