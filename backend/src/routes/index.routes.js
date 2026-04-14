@@ -1,6 +1,14 @@
 import { Router } from "express";
 import { login } from "../controllers/auth.controller.js";
-import { getStudentsByGrade, getStudentById } from "../controllers/student.controller.js";
+//import made by ingacio
+import {
+    getStudentsByGrade,
+    getStudentById,
+    getAttendance,
+    saveAttendance
+} from "../controllers/student.controller.js";
+//end import of ignacio
+
 import {
     getActivities,
     createActivity,
@@ -25,4 +33,9 @@ router.post("/grades/:gradeId/activities", createActivity);
 router.delete("/activities/:activityId", deleteActivity);
 //fin de rutas añadidas por luidher
 
+
+// rutas añadidas por ignacio
+router.get("/grades/:gradeId/attendance", getAttendance);
+router.post("/grades/:gradeId/attendance", saveAttendance);
+// fin de rutas añadidas por ignacio
 export default router;
