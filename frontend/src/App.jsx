@@ -12,7 +12,7 @@ export default function App() {
       setTheme(saved);
     }
   }, []);
-
+// prueba git
   // 🔹 Aplicar tema SIEMPRE que cambie
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
