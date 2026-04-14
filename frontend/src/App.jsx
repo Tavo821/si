@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import AppRouter from "./routes/AppRouter";
+import "./App.css";
 
 export default function App() {
   const [theme, setTheme] = useState("light");
@@ -11,7 +12,7 @@ export default function App() {
       setTheme(saved);
     }
   }, []);
-
+// prueba git
   // 🔹 Aplicar tema SIEMPRE que cambie
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -25,9 +26,9 @@ export default function App() {
 
   return (
     <div>
-      <button onClick={toggleTheme}>
-        {theme === "light" ? "🌙 Oscuro" : "☀️ Claro"}
-      </button> 
+      <button className="themeButton" onClick={toggleTheme}>
+  {theme === "light" ? "🌙 Oscuro" : "☀️ Claro"}
+</button>
 
       <AppRouter />
     </div>
