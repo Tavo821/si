@@ -320,6 +320,14 @@ export default function AttendancePage() {
               {saving ? "Guardando..." : "Guardar asistencia"}
             </button>
           </div>
+          <div className={styles.actions}>
+            <button
+              className={styles.primaryButton}
+              onClick={() => generarPDFAsistencia(students, rows, attendanceDate)}
+            >
+              Descargar PDF
+              </button>
+          </div>
         </>
       )}
     </div>
