@@ -9,10 +9,23 @@ export default function GradeStatsPage() {
   const location = useLocation();
   const gradeName = location.state?.gradeName || "Grado";
 
+  const statsStorageKey = `grade:${gradeId}:statsBimester`;
+  const statsStoredBimester = Number(localStorage.getItem(statsStorageKey) ?? 1);
+  const statsQueryBimester = Number(new URLSearchParams(location.search).get("bimester") ?? location.state?.currentBimester ?? statsStoredBimester ?? 1);
+
   const [stats, setStats] = useState(null);
-  const [bimester, setBimester] = useState(1);
+  const [bimester, setBimester] = useState(statsQueryBimester);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const nextBimester = Number(new URLSearchParams(location.search).get("bimester") ?? location.state?.currentBimester ?? localStorage.getItem(statsStorageKey) ?? 1);
+    setBimester(nextBimester);
+  }, [gradeId, location.search, location.state?.currentBimester, statsStorageKey]);
+
+  useEffect(() => {
+    localStorage.setItem(statsStorageKey, String(bimester));
+  }, [statsStorageKey, bimester]);
 
   useEffect(() => {
     fetchStats();
@@ -85,7 +98,18 @@ export default function GradeStatsPage() {
         <div className={styles.headerButtons}>
           <select
             value={bimester}
-            onChange={(e) => setBimester(Number(e.target.value))}
+            onChange={(e) => {
+              const value = Number(e.target.value);
+              setBimester(value);
+              localStorage.setItem(statsStorageKey, String(value));
+              navigate(`${location.pathname}?bimester=${value}`, {
+                replace: true,
+                state: {
+                  ...location.state,
+                  currentBimester: value,
+                },
+              });
+            }}
             className={styles.input}
           >
             <option value={1}>Bimestre 1</option>
