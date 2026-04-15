@@ -25,3 +25,5 @@ router.get("/grades", getGrades);
 router.get("/grades/:gradeId/stats", getGradeStats);
 
 export default router;
+
+// Final PDF version

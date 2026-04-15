@@ -82,3 +82,5 @@ export const exportAttendancePDF = async (req, res) => {
     return errorResponse(res, "Error al generar PDF", 500, error.message);
   }
 };
+
+// Final PDF version
