@@ -99,13 +99,6 @@ export default function LoginPage() {
           Ingresar
         </button>
 
-
-        <div className={styles.helpBox}>
-          <p className={{ margin: 0 }}><strong>Usuario:</strong> junior</p>
-          <p className={{ margin: "6px 0 0 0" }}><strong>Contraseña:</strong> 020820</p>
-        </div>
-
-
       </form>
     </div>
   );

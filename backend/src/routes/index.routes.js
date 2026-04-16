@@ -1,7 +1,13 @@
 import { Router } from "express";
 import { login } from "../controllers/auth.controller.js";
-import { getGrades, getGradeStats } from "../controllers/grade.controller.js";
 import { getStudentsByGrade, getStudentById } from "../controllers/student.controller.js";
+import {
+  getActivities,
+  createActivity,
+  deleteActivity,
+  getGrades,
+  getGradeStats
+} from "../controllers/grade.controller.js";
 import {
   getScoresByActivity,
   createScore,
@@ -18,7 +24,12 @@ router.get("/grades/:gradeId/stats", getGradeStats);
 router.get("/grades/:gradeId/students", getStudentsByGrade);
 router.get("/students/:studentId", getStudentById);
 
-// ✅ NUEVAS RUTAS
+// rutas de activities
+router.get("/grades/:gradeId/activities", getActivities);
+router.post("/grades/:gradeId/activities", createActivity);
+router.delete("/activities/:activityId", deleteActivity);
+
+// rutas de scores
 router.get("/activities/:activityId/scores", getScoresByActivity);
 router.post("/activities/:activityId/scores", createScore);
 router.delete("/scores/:id", deleteScore);

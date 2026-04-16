@@ -10,7 +10,9 @@ export default function StudentProfilePage() {
   const location = useLocation();
 
   const gradeName = location.state?.gradeName || "Grado";
-  const initialBimester = location.state?.currentBimester || 1;
+  const storageKey = `student:${studentId}:profileBimester`;
+  const storedBimester = Number(localStorage.getItem(storageKey) ?? 1);
+  const initialBimester = Number(new URLSearchParams(location.search).get("bimester") ?? location.state?.currentBimester ?? storedBimester ?? 1);
 
   const [student, setStudent] = useState(null);
   const [activities, setActivities] = useState([]);
@@ -18,6 +20,10 @@ export default function StudentProfilePage() {
   const [attendance, setAttendance] = useState([]);
   const [discipline, setDiscipline] = useState([]);
   const [currentBimester, setCurrentBimester] = useState(initialBimester);
+
+  useEffect(() => {
+    localStorage.setItem(storageKey, String(currentBimester));
+  }, [storageKey, currentBimester]);
 
   const [disciplineForm, setDisciplineForm] = useState({
     bimester: initialBimester,
@@ -170,7 +176,22 @@ export default function StudentProfilePage() {
           <button className={styles.secondaryButton} onClick={fetchStudentData}>
             Actualizar
           </button>
-          <button className={styles.primaryButton} onClick={() => navigate(-1)}>
+          <button
+            className={styles.primaryButton}
+            onClick={() => {
+              if (location.state?.from === "studentsByGrade") {
+                navigate(-1);
+                return;
+              }
+
+              navigate(`/grados/${student?.grade_id}/estudiantes?bimester=${currentBimester}`, {
+                state: {
+                  gradeName,
+                  currentBimester,
+                },
+              });
+            }}
+          >
             Volver
           </button>
         </div>

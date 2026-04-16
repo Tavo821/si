@@ -61,3 +61,122 @@ export const getGradeStats = async (req, res) => {
     return errorResponse(res, "Error al obtener estadísticas del grado", 500, error.message);
   }
 };
+
+//ACTIVIDADES 
+
+export const getActivities = async (req, res) => {
+  try {
+    const { gradeId } = req.params;
+
+    const { data, error } = await supabase
+      .from("activities")
+      .select("*")
+      .eq("grade_id", gradeId)
+      .order("created_at", { ascending: true });
+
+    if (error) {
+      return errorResponse(
+        res,
+        "No se pudieron obtener las actividades",
+        500,
+        error.message
+      );
+    }
+
+    return successResponse(
+      res,
+      data,
+      "Actividades obtenidas correctamente"
+    );
+  } catch (error) {
+    return errorResponse(
+      res,
+      "Error al obtener actividades",
+      500,
+      error.message
+    );
+  }
+};
+
+//CREAR ACTIVIDADES
+export const createActivity = async (req, res) => {
+  try {
+    const { gradeId } = req.params;
+    const { title, type, total_points, bimester, activity_date } = req.body;
+
+    // Validación básica
+    if (!title || !type || !total_points || !bimester || !activity_date) {
+      return errorResponse(res, "Todos los campos son obligatorios", 400);
+    }
+
+    const { data, error } = await supabase
+      .from("activities")
+      .insert([
+        {
+          title,
+          type,
+          total_points,
+          bimester,
+          activity_date,
+          grade_id: gradeId,
+        },
+      ])
+      .select();
+
+    if (error) {
+      return errorResponse(
+        res,
+        "No se pudo crear la actividad",
+        500,
+        error.message
+      );
+    }
+
+    return successResponse(
+      res,
+      data,
+      "Actividad creada correctamente"
+    );
+  } catch (error) {
+    return errorResponse(
+      res,
+      "Error al crear actividad",
+      500,
+      error.message
+    );
+  }
+};
+
+//ELIMINAR ACTIVIDAD
+export const deleteActivity = async (req, res) => {
+  try {
+    const { activityId } = req.params;
+
+    const { error } = await supabase
+      .from("activities")
+      .delete()
+      .eq("id", activityId);
+
+    if (error) {
+      return errorResponse(
+        res,
+        "No se pudo eliminar la actividad",
+        500,
+        error.message
+      );
+    }
+
+    return successResponse(
+      res,
+      null,
+      "Actividad eliminada correctamente"
+    );
+  } catch (error) {
+    return errorResponse(
+      res,
+      "Error al eliminar actividad",
+      500,
+      error.message
+    );
+  }
+};
