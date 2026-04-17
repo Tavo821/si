@@ -5,7 +5,6 @@ import {
   getStudentsByGrade,
   getStudentById,
   exportAttendancePDF,
-  exportGradeReportPDF
 } from "../controllers/student.controller.js";
 
 import {
@@ -13,7 +12,8 @@ import {
     createActivity,
     deleteActivity,
     getGrades,
-    getGradeStats
+    getGradeStats,
+    exportGradeReportPDF
 
 } from "../controllers/grade.controller.js";
 
