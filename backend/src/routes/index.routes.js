@@ -20,7 +20,7 @@ import {
 const router = Router();
 
 
-router.post("/login", login);
+router.post("/auth/login", login);
 
 
 router.get("/grades/:gradeId/students", getStudentsByGrade);
