@@ -73,20 +73,19 @@ export const getStudentById = async (req, res) => {
 // 📅 ASISTENCIA (Ignacio)
 // =============================
 
-// Obtener asistencia por grado (y opcional por fecha)
+// Obtener asistencia
 export const getAttendance = async (req, res) => {
   try {
     const { gradeId } = req.params;
-    const { date } = req.query;
+    const { attendance_date } = req.query;
 
     let query = supabase
       .from("attendance")
       .select("*")
       .eq("grade_id", gradeId);
 
-    // filtro opcional por fecha
-    if (date) {
-      query = query.eq("date", date);
+    if (attendance_date) {
+      query = query.eq("attendance_date", attendance_date);
     }
 
     const { data, error } = await query;
@@ -122,8 +121,7 @@ export const saveAttendance = async (req, res) => {
     const { gradeId } = req.params;
     const attendanceData = req.body;
 
-    // soporta uno o varios registros
-    const dataToInsert = Array.isArray(attendanceData)
+    const dataToUpsert = Array.isArray(attendanceData)
       ? attendanceData.map(item => ({
           ...item,
           grade_id: gradeId
@@ -132,7 +130,8 @@ export const saveAttendance = async (req, res) => {
 
     const { data, error } = await supabase
       .from("attendance")
-      .insert(dataToInsert);
+      .upsert(dataToUpsert)
+      .select();
 
     if (error) {
       return errorResponse(
